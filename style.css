@@ -1,0 +1,284 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: white;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #1a1a1a, #606060);
+}
+
+
+
+.mtv-container {
+  padding-left: 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Header Section */
+.mtv-header {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #c3c3c3;
+  padding: 20px 8px;
+}
+
+.mtv-logo {
+  background-image: url("images/logo.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: left center;
+  width: 45px;
+  height: 35px;
+  margin-right: 8px;
+}
+
+.mtv-title {
+  font-size: 24px;
+  font-weight: normal;
+  color: #efefef;
+  margin: 0;
+}
+
+/* Navigation Container */
+.mtv-navbar {
+  padding-top: 20px;
+}
+
+.main-nav {
+  list-style: none;
+  gap: 1px;
+  padding: 0;
+  margin: 0;
+  display: flex;
+}
+
+/* --- Main Menu Level --- */
+.main-nav > li {
+  border-right: 1px solid #444;
+  position: relative;
+}
+
+.main-nav > li > a {
+  display: block;
+  padding: 12px 35px;
+  background-color: #333;
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 15px;
+  border-top: 1px solid transparent;
+}
+
+.main-nav > li:hover > a {
+  background-color: #444;
+  border-top: 1px solid #555;
+}
+
+/* --- Dropdown Level --- */
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 280px;
+  background-color: #333;
+  border: 1px solid #111;
+  background-image: linear-gradient(to bottom, #3a3a3a, #2a2a2a);
+  z-index: 100;
+}
+
+.dropdown-menu li {
+  border-bottom: 1px solid #444;
+  position: relative;
+}
+
+.dropdown-menu li a {
+  display: block;
+  padding: 10px 15px;
+  color: #eee;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.dropdown-menu li:hover > a {
+  background-color: #55acee;
+  color: #fff;
+}
+
+/* --- Flyout Menu Level --- */
+.flyout-menu {
+  display: none;
+  position: absolute;
+  top: -1px;
+  left: 100%;
+  width: 180px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  background-color: #3d3d3d;
+  border: 1px solid #222;
+  box-shadow: 5px 0 10px rgba(0, 0, 0, 0.3);
+  z-index: 101;
+}
+
+.flyout-menu li {
+  border-bottom: 1px solid #4a4a4a;
+}
+
+.flyout-menu li a {
+  font-weight: normal;
+  color: #ccc;
+  padding: 8px 12px;
+  background-color: transparent ;
+}
+
+.flyout-menu li a:hover {
+  background-color: #555;
+  color: white;
+}
+
+/* Arrow box */
+.has-flyout > a {
+  position: relative;
+  padding-right: 40px;
+}
+
+.arrow-box {
+  display: block;
+  width: 30px;
+  height: 30px;
+  position: absolute;
+  right: 0px;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: transparent;
+}
+
+.arrow-box::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  background-image: url("images/arrow.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.7;
+}
+
+.dropdown-menu li:hover > a .arrow-box {
+  background-color: #a1d6fe;
+}
+
+.dropdown-menu li:hover > a .arrow-box::after {
+  opacity: 1;
+}
+
+/* Visibility */
+.has-dropdown:hover > .dropdown-menu,
+.has-flyout:hover > .flyout-menu {
+  display: block;
+}
+
+
+
+
+
+
+/* Hamburger Menu Button */
+.menu-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  margin: 10px 0px 0px 10px;
+  cursor: pointer;
+  background-image: url("images/hamburger-manu.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 30px;
+}
+
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+/*  MOBILE VERSION  */
+
+@media (max-width: 768px) {
+
+  .mtv-header {
+    flex-wrap: wrap;
+    padding-bottom: 10px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .mtv-title {
+    font-size: 18px;
+  }
+
+  .mtv-navbar {
+    width: 100%;
+    display: none;
+  }
+
+  .mtv-navbar.active {
+    display: block;
+  }
+
+  .main-nav {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .main-nav > li {
+    border-right: none;
+    border-bottom: 1px solid #444;
+  }
+
+  .main-nav > li > a {
+    padding: 14px 20px;
+  }
+
+  .main-nav > li > a:active {
+    background-color: #444;
+  }
+
+  .dropdown-menu,
+  .flyout-menu {
+    max-height: 0;
+    overflow: hidden;
+    position: static;
+    width: 100%;
+    display: block;
+    border: none;
+    box-shadow: none;
+  }
+
+  .has-dropdown.open > .dropdown-menu,
+  .has-flyout.open > .flyout-menu {
+    max-height: 1000px;
+  }
+
+  .flyout-menu li a {
+    padding-left: 30px;
+  }
+
+  .dropdown-menu li a {
+    font-size: 13px;
+  }
+
+  .arrow-box {
+    right: 0px;
+  }
+}
